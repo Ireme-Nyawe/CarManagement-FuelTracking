@@ -5,9 +5,11 @@ import com.codehills.carmanagement.model.Car;
 import com.codehills.carmanagement.model.FuelEntry;
 import com.codehills.carmanagement.model.FuelStats;
 import com.codehills.carmanagement.repository.CarRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class CarService {
 
     private final CarRepository carRepository;

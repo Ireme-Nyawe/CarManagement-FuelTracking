@@ -4,6 +4,8 @@ import com.codehills.carmanagement.model.Car;
 
 import java.util.*;
 
+import org.springframework.stereotype.Repository;
+@Repository
 public class InMemoryCarRepository implements CarRepository {
 
     private final Map<Long, Car> carStorage = new HashMap<>();

@@ -16,9 +16,8 @@ public class CarCliApplication {
     private static final ObjectMapper mapper = new ObjectMapper();
     private static final String commandsAvailable="create-car, add-fuel, fuel-stats";
     
-    private static final String createCarFormat="create-car, add-fuel, fuel-stats";
-    private static final String addFuelFormat="create-car, add-fuel, fuel-stats";
-    private static final String viewStatsFormat="create-car, add-fuel, fuel-stats";
+    private static final String createCarFormat="--brand brand-value --model model-value --year year-value";
+    private static final String addFuelFormat="--carId carId-value --liters litters-value --price price-value --odometer odmeter-value";
     
 
     public static void main(String[] args) throws Exception {
@@ -49,7 +48,7 @@ public class CarCliApplication {
         }
 
         if (brand == null || model == null || year < 0) {
-            System.out.println("Missing required parameters for create-car, comply with format:\n "+createCarFormat);
+            System.out.println("Missing required parameters for create-car, \ncomply with format: "+createCarFormat);
             return;
         }
 
@@ -81,7 +80,7 @@ public class CarCliApplication {
         }
 
         if (carId < 0 || liters < 0 || price < 0 || odometer < 0) {
-            System.out.println("Missing required parameters for add-fuel "+addFuelFormat);
+            System.out.println("Missing required parameters for add-fuel, \ncomply with format: "+addFuelFormat);
             return;
         }
 
@@ -109,7 +108,7 @@ public class CarCliApplication {
         }
 
         if (carId < 0) {
-            System.out.println("Missing required parameter --carId for fuel-stats "+viewStatsFormat);
+            System.out.println("Missing required parameter --carId for fuel-stats ");
             return;
         }
 
